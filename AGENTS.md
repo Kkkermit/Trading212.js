@@ -133,8 +133,9 @@ docs/                     the documentation site (Astro Starlight); pages are MD
 ## Dependencies and CI
 
 - `npm audit` must report nothing, at any severity, including development dependencies. CI fails otherwise.
-- `overrides.minimatch` in `package.json` forces the patched release (GHSA-g3hv-75wg-m249) under ESLint and
-  typescript-eslint. Remove it once they depend on `minimatch@11.0.1` or later. TypeDoc was dropped because no
+- `overrides.minimatch` in `package.json` forces `minimatch@11.0.8` or later under ESLint and typescript-eslint, which
+  still ask for 10.x: every release before it is affected by GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4,
+  GHSA-cf2h-pxjq-68xw or GHSA-hqmv-qgp3-jx75. Remove it once they depend on `minimatch@11.0.8` or later. TypeDoc was dropped because no
   release works with the patched version.
 - `npm audit signatures` runs on npm 11 in CI: npm 10 fails any package whose attestations are all keyless
   (Sigstore) with `EMISSINGSIGNATUREKEY`, which npm 11 fixed.
